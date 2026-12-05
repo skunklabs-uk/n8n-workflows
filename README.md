@@ -15,6 +15,14 @@ Il comportamento runtime dell'importer non è definito qui: la fonte autorevole 
 `gitops/apps/n8n-workflows/import-job.yaml` e
 `doc/28-n8n-workflow-gitops-importer.md`.
 
+## Confine con la manutenzione Homelab
+
+La manutenzione ordinaria di host, guest e kernel appartiene a [Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) e applica la [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md). Scheduler, sequenza, recovery ed esito globale devono funzionare senza LLM, workflow di analisi degli alert, Multica o workstation personale.
+
+I workflow di notifiche possono inoltrare l'esito osservato; un'analisi assistita può aiutare la diagnosi quando richiesta. Non avviano, approvano, riprendono o ritentano il ciclo ordinario e non trasformano il rientro di singoli alert in un completamento globale. La consegna della manutenzione non dipende dal completamento di tutti i workflow della [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40).
+
+I JSON versionati non sono un inventario completo del runtime: la #40 documenta anche workflow pubblicati o in bozza non presenti in Git. Nel raccordo con [Homelab #2797](https://github.com/skunklabs-uk/homelab/issues/2797) verificare sul runtime le sole automazioni che potrebbero avviare manutenzione o riscriverne l'esito e riconciliarne la definizione. L'ispezione del repository non dimostra che quei workflow siano oggi attivi o inattivi.
+
 ## Struttura
 
 ```text
@@ -259,29 +267,21 @@ comportamento dell'importer.
 find workflows -type f -name '*.json' -print0 | xargs -0 -r -n1 jq empty
 ```
 
-## Collegamento seriale al Developer Workspace
+## Operatività e verifiche
 
-Per [Homelab #1265](https://github.com/skunklabs-uk/homelab/issues/1265),
-l’incarico documentale usa un checkout isolato con input qualificati,
-vincolato a repository e thread, branch, head e prompt. Il consumer è seriale.
-Il parent verifica anche gli oggetti Git presenti: i limiti di pubblicazione
-non limitano da soli le letture.
+Per gli incarichi sul repository seguire [AGENTS.md](AGENTS.md) e le
+[istruzioni correnti Agent OS](https://github.com/skunklabs-uk/agent-os/blob/main/PROMPT-HANDOFF.md).
+Il collegamento sperimentato in [Homelab #1265](https://github.com/skunklabs-uk/homelab/issues/1265)
+è un riferimento storico; non definisce il protocollo corrente di esecuzione,
+pubblicazione o accettazione. L'accesso resta limitato ai repository e ai dati
+pertinenti alla missione autorizzata; non comprende implicitamente credenziali
+o dati applicativi.
 
-Il child consegna un report senza modificare file. Il coordinatore lo verifica
-e registra l’accettazione con RETURN; l’applicazione della nota e il merge
-sono passaggi separati, su una normale PR discendente da main. Lo snapshot
-senza parent non viene integrato.
-
-Il report non legge né valida workflow applicativi, dati o credenziali.
-La CI ordinaria su main verifica la sintassi JSON con `jq empty`; non prova
-importabilità, pubblicazione, trigger o consegne esterne. Nello snapshot
-privo dei JSON quella verifica non viene eseguita. La preview HTTP non si
-applica alla nota documentale.
-
-Questo repository mantiene le definizioni workflow; Homelab mantiene importer
-e runtime. L’adozione non esegue importazioni né attiva automazioni.
-Per il collegamento, consultare il [runbook Developer Workspace](https://github.com/skunklabs-uk/developer-workspace/blob/main/docs/WORKSPACE-HANDOFF.md)
-e il [README del deployment Homelab](https://github.com/skunklabs-uk/homelab/blob/main/gitops/apps/developer-workspace/README.md).
+La [CI ordinaria](.github/workflows/validate.yml) verifica la sintassi JSON
+con `jq empty`. Non prova importabilità, pubblicazione, trigger o consegne
+esterne. Questo repository mantiene le definizioni dei workflow; Homelab
+mantiene importer e runtime. Una modifica documentale non importa workflow
+e non attiva automazioni.
 
 ## Runtime GitOps
 
@@ -432,3 +432,4 @@ Se occorre fermare il PoC, rendi unpublished i due workflow e verifica che i
 trigger non siano più caricati nel processo; per ripristinare le definizioni,
 segui il rollback del pin Git nel runbook Homelab. Conserva lo storico se vuoi
 mantenere baseline e deduplica: svuotarlo fa ripartire dalle prime osservazioni.
+

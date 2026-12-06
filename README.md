@@ -17,11 +17,26 @@ Il comportamento runtime dell'importer non è definito qui: la fonte autorevole 
 
 ## Confine con la manutenzione Homelab
 
-La manutenzione ordinaria di host, guest e kernel appartiene a [Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) e applica la [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md). Scheduler, sequenza, recovery ed esito globale devono funzionare senza LLM, workflow di analisi degli alert, Multica o workstation personale.
+Il [perimetro vigente](https://github.com/skunklabs-uk/homelab/issues/2797) distingue la manutenzione same-major PVE,
+schedulata dal CronJob e limitata agli host tramite il playbook 30, dalla
+manutenzione Debian dei guest e dagli upgrade K3s, eseguiti manualmente tramite
+38 e 32. Il [runbook Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) possiede procedure, controller,
+recupero ed esiti; la [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md) definisce
+la tolleranza alle interruzioni.
 
-I workflow di notifiche possono inoltrare l'esito osservato; un'analisi assistita può aiutare la diagnosi quando richiesta. Non avviano, approvano, riprendono o ritentano il ciclo ordinario e non trasformano il rientro di singoli alert in un completamento globale. La consegna della manutenzione non dipende dal completamento di tutti i workflow della [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40).
+I percorsi Ansible non richiedono LLM, Multica o workflow di analisi degli alert.
+Il percorso manuale usa il controller previsto dal runbook. Le notifiche
+possono inoltrare gli esiti osservati e l'analisi assistita può aiutare la
+diagnosi quando richiesta; ai workflow n8n non è affidato l'avvio,
+l'approvazione, la ripresa o il retry della manutenzione. Il rientro di un
+singolo alert non dimostra il completamento di un'esecuzione.
 
-I JSON versionati non sono un inventario completo del runtime: la #40 documenta anche workflow pubblicati o in bozza non presenti in Git. Nel raccordo con [Homelab #2797](https://github.com/skunklabs-uk/homelab/issues/2797) verificare sul runtime le sole automazioni che potrebbero avviare manutenzione o riscriverne l'esito e riconciliarne la definizione. L'ispezione del repository non dimostra che quei workflow siano oggi attivi o inattivi.
+La [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40) mantiene le
+attività proprie di Alert Remediation e dei prompt runtime. Il loro
+completamento non è un prerequisito della manutenzione e non riapre Homelab
+#2797, già chiusa. I JSON versionati non attestano da soli versioni pubblicate
+e trigger effettivi: eventuali interventi su quei workflow richiedono la
+lettura del loro stato corrente nel perimetro della #40.
 
 ## Struttura
 

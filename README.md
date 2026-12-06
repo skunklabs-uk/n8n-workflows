@@ -17,26 +17,21 @@ Il comportamento runtime dell'importer non è definito qui: la fonte autorevole 
 
 ## Confine con la manutenzione Homelab
 
-Il [perimetro vigente](https://github.com/skunklabs-uk/homelab/issues/2797) distingue la manutenzione same-major PVE,
-schedulata dal CronJob e limitata agli host tramite il playbook 30, dalla
-manutenzione Debian dei guest e dagli upgrade K3s, eseguiti manualmente tramite
-38 e 32. Il [runbook Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) possiede procedure, controller,
-recupero ed esiti; la [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md) definisce
-la tolleranza alle interruzioni.
+Il [runbook Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) e la [guida operativa](https://github.com/skunklabs-uk/homelab/blob/main/doc/Avviare%20la%20manutenzione.md)
+definiscono percorsi Ansible, controller, pianificazione, recupero ed esiti.
+La [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md)
+definisce la tolleranza alle interruzioni.
 
-I percorsi Ansible non richiedono LLM, Multica o workflow di analisi degli alert.
-Il percorso manuale usa il controller previsto dal runbook. Le notifiche
-possono inoltrare gli esiti osservati e l'analisi assistita può aiutare la
-diagnosi quando richiesta; ai workflow n8n non è affidato l'avvio,
-l'approvazione, la ripresa o il retry della manutenzione. Il rientro di un
-singolo alert non dimostra il completamento di un'esecuzione.
+La manutenzione non dipende da LLM, Multica o workflow n8n. Notifiche e
+analisi possono riportare gli esiti osservati; ai workflow n8n non sono
+affidati avvio, approvazione, ripresa o retry della manutenzione. Il rientro
+di un singolo alert non dimostra il completamento di un'esecuzione.
 
 La [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40) mantiene le
-attività proprie di Alert Remediation e dei prompt runtime. Il loro
-completamento non è un prerequisito della manutenzione e non riapre Homelab
-#2797, già chiusa. I JSON versionati non attestano da soli versioni pubblicate
-e trigger effettivi: eventuali interventi su quei workflow richiedono la
-lettura del loro stato corrente nel perimetro della #40.
+attività proprie di Alert Remediation e dei prompt runtime, senza essere un
+prerequisito della manutenzione. I JSON versionati non attestano da soli
+versioni pubblicate e trigger effettivi: prima di intervenire sui workflow,
+rileggere il loro stato corrente nel perimetro di quella issue.
 
 ## Struttura
 

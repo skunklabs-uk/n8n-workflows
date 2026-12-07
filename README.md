@@ -17,11 +17,21 @@ Il comportamento runtime dell'importer non è definito qui: la fonte autorevole 
 
 ## Confine con la manutenzione Homelab
 
-La manutenzione ordinaria di host, guest e kernel appartiene a [Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) e applica la [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md). Scheduler, sequenza, recovery ed esito globale devono funzionare senza LLM, workflow di analisi degli alert, Multica o workstation personale.
+Il [runbook Homelab](https://github.com/skunklabs-uk/homelab/blob/main/doc/22-Manutenzione%20mensile%20(checklist%20fast).md) e la [guida operativa](https://github.com/skunklabs-uk/homelab/blob/main/doc/Avviare%20la%20manutenzione.md)
+definiscono percorsi Ansible, controller, pianificazione, recupero ed esiti.
+La [classificazione delle applicazioni](https://github.com/skunklabs-uk/homelab/blob/main/doc/application-criticality.md)
+definisce la tolleranza alle interruzioni.
 
-I workflow di notifiche possono inoltrare l'esito osservato; un'analisi assistita può aiutare la diagnosi quando richiesta. Non avviano, approvano, riprendono o ritentano il ciclo ordinario e non trasformano il rientro di singoli alert in un completamento globale. La consegna della manutenzione non dipende dal completamento di tutti i workflow della [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40).
+La manutenzione non dipende da LLM, Multica o workflow n8n. Notifiche e
+analisi possono riportare gli esiti osservati; ai workflow n8n non sono
+affidati avvio, approvazione, ripresa o retry della manutenzione. Il rientro
+di un singolo alert non dimostra il completamento di un'esecuzione.
 
-I JSON versionati non sono un inventario completo del runtime: la #40 documenta anche workflow pubblicati o in bozza non presenti in Git. Nel raccordo con [Homelab #2797](https://github.com/skunklabs-uk/homelab/issues/2797) verificare sul runtime le sole automazioni che potrebbero avviare manutenzione o riscriverne l'esito e riconciliarne la definizione. L'ispezione del repository non dimostra che quei workflow siano oggi attivi o inattivi.
+La [#40](https://github.com/skunklabs-uk/n8n-workflows/issues/40) mantiene le
+attività proprie di Alert Remediation e dei prompt runtime, senza essere un
+prerequisito della manutenzione. I JSON versionati non attestano da soli
+versioni pubblicate e trigger effettivi: prima di intervenire sui workflow,
+rileggere il loro stato corrente nel perimetro di quella issue.
 
 ## Struttura
 
